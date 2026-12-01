@@ -44,5 +44,6 @@ My submissions for the [DevOps with Kubernetes course](https://courses.mooc.fi/o
 | [4.1](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.1/exercises/4.1) | [ping-pong / log-output / Readiness and Liveness Probes](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.1) | [Release 4.1](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.1) |
 | [4.2](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.2/exercises/4.2) | [todo-app / Startup, Readiness and Liveness Probes / Application Recovery](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.2) | [Release 4.2](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.2) |
 | [4.3](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.3/exercises/4.3) | [Prometheus / Helm / PromQL / Kubernetes Monitoring](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.3) | [Release 4.3](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.3) |
+| [4.4](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.4/exercises/4.4) | [ping-pong / Argo Rollouts / Canary Deployment / Prometheus CPU Analysis](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.4) | [Release 4.4](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.4) |
 
 More exercises will be added as the course progresses.
