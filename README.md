@@ -46,4 +46,6 @@ My submissions for the [DevOps with Kubernetes course](https://courses.mooc.fi/o
 | [4.3](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.3/exercises/4.3) | [Prometheus / Helm / PromQL / Kubernetes Monitoring](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.3) | [Release 4.3](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.3) |
 | [4.4](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.4/exercises/4.4) | [ping-pong / Argo Rollouts / Canary Deployment / Prometheus CPU Analysis](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.4) | [Release 4.4](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.4) |
 
+| [4.5](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.5/exercises/4.5) | [todo-app / Persistent Done State / PUT Updates](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.5) | [Release 4.5](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.5) |
+
 More exercises will be added as the course progresses.
