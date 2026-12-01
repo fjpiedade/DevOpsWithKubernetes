@@ -140,4 +140,11 @@ Verified on 2026-12-01 in `k3d-k3s-default`:
 - Exercise 4.4 workloads were scaled to zero; its PostgreSQL PVC and volume were retained.
 - The Todo App was verified through the shared Gateway at `http://localhost:8081`.
 
-Docker Hub publication is pending explicit approval. The existing todo-generator CronJob remains suspended, as it was before this exercise.
+Both images were published to Docker Hub for `linux/amd64`:
+
+| Image | Published digest |
+| --- | --- |
+| `fjpiedade/todo-app:4.5` | `sha256:ecc3ba20fc6868e0e10e5e6d80215ff572009df9799b498be61f9b9b77e7a5ef` |
+| `fjpiedade/todo-backend:4.5` | `sha256:aa38db2bc1405c398d85e727e5b27521d193c80bf02ff927372adf33153156c5` |
+
+A compatible fresh cluster can pull these tags directly; local image import is optional. The existing todo-generator CronJob remains suspended, as it was before this exercise.
