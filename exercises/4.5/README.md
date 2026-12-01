@@ -73,7 +73,7 @@ kubectl apply -f exercises/4.5/namespace.yaml -f exercises/4.5/shared-gateway-na
 
 Open <http://localhost:8081>. The previous experimental `project/todo-gateway` on port 8085 has been removed; it is no longer part of this exercise.
 
-For local testing before publishing, import the built images with `k3d image import fjpiedade/todo-app:4.5 fjpiedade/todo-backend:4.5 -c k3s-default`. Deployments use `IfNotPresent` so imported images can be used.
+For local testing before publishing, import the built images with `k3d image import fjpiedade/todo-app:4.5 fjpiedade/todo-backend:4.5 -c k3s-default`. The backend uses `IfNotPresent`. The frontend uses `Always` so recreating its Pod resolves the current `4.5` tag from Docker Hub. Publish the frontend image before deploying.
 
 ### Switch back to 4.4
 

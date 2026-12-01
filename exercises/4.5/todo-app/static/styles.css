@@ -124,6 +124,8 @@ footer {
 }
 
 .danger-button {
+    display: block;
+    margin-inline: auto;
     padding: 12px 24px;
     border: none;
     border-radius: 6px;
