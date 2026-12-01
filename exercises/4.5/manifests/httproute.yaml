@@ -5,7 +5,9 @@ metadata:
   namespace: project
 spec:
   parentRefs:
-    - name: todo-gateway
+    - name: my-gateway
+      namespace: exercises
+      sectionName: http
   rules:
     - matches:
         - path:

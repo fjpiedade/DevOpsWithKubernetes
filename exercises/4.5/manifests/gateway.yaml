@@ -1,16 +1,23 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
-  name: todo-gateway
-  namespace: project
+  name: my-gateway
+  namespace: exercises
 spec:
   gatewayClassName: eg
   listeners:
     - name: http
       protocol: HTTP
-      port: 8085
+      port: 80
       allowedRoutes:
         namespaces:
-          from: Same
+          from: Selector
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values:
+                  - exercises
+                  - project
         kinds:
           - kind: HTTPRoute

@@ -2,6 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+  - namespace.yaml
+  - shared-gateway-namespace.yaml
   - persistent-volume/persistentvolumeclaim.yaml
   - database
   - manifests/configmap.yaml

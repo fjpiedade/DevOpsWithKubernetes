@@ -37,51 +37,78 @@ docker push fjpiedade/todo-backend:4.5
 docker push fjpiedade/todo-app:4.5
 ```
 
-## Local deployment
+## Local deployment and shared Gateway
 
-Use the existing k3d cluster with Envoy Gateway and Gateway API installed. Check the context before applying resources:
+Exercises 4.4 and 4.5 have independent applications and databases. They reuse one infrastructure resource, `exercises/my-gateway`, listening on port 80. The k3d port mapping exposes it at **http://localhost:8081**. Only one exercise owns the `/` route at a time; the other exercise is stopped.
+
+The Gateway allows HTTPRoutes from the `exercises` and `project` namespaces. The Todo HTTPRoute explicitly references `exercises/my-gateway`; its backend Service stays in `project`. No cross-namespace backend reference is used.
+
+The 4.5 Kustomization declares both namespaces and the Gateway, so it can also be deployed without first deploying 4.4. Envoy Gateway and Gateway API must already be installed in the cluster. The GatewayClass, Gateway and `exercises` namespace are shared infrastructure: do not remove them with `kubectl delete -k exercises/4.5` or delete either namespace when switching exercises.
+
+### Switch from 4.4 to 4.5
+
+Check the context. Stop the previous workloads without deleting their PVCs, remove their conflicting route, then deploy 4.5:
 
 ```bash
 kubectl config current-context
-kubectl apply -f exercises/4.5/namespace.yaml
+kubectl scale deployment/log-output rollout/ping-pong -n exercises --replicas=0
+kubectl scale statefulset/postgres -n exercises --replicas=0
+kubectl delete httproute my-route -n exercises --ignore-not-found
 kubectl apply --dry-run=server -k exercises/4.5
 kubectl apply -k exercises/4.5
+kubectl scale deployment/todo-app deployment/todo-backend statefulset/todo-postgres -n project --replicas=1
 kubectl rollout status statefulset/todo-postgres -n project
 kubectl rollout status deployment/todo-backend -n project
 kubectl rollout status deployment/todo-app -n project
-kubectl get pods,pvc,gateway,httproute -n project
+kubectl wait gateway/my-gateway -n exercises --for=condition=Programmed --timeout=60s
+kubectl get pods,pvc -n exercises
+kubectl get pods,pvc,httproute -n project
 ```
 
-Reuse the existing PostgreSQL PVC. Do not delete the PVC or cluster when validating persistence. For an existing database, take a backup before deploying the new backend:
+On a fresh cluster, skip the scale commands for absent 4.4 workloads and create the namespaces before the server dry-run:
+
+```bash
+kubectl apply -f exercises/4.5/namespace.yaml -f exercises/4.5/shared-gateway-namespace.yaml
+```
+
+Open <http://localhost:8081>. The previous experimental `project/todo-gateway` on port 8085 has been removed; it is no longer part of this exercise.
+
+For local testing before publishing, import the built images with `k3d image import fjpiedade/todo-app:4.5 fjpiedade/todo-backend:4.5 -c k3s-default`. Deployments use `IfNotPresent` so imported images can be used.
+
+### Switch back to 4.4
+
+Stop Todo workloads, retain their storage and give the root route back to 4.4:
+
+```bash
+kubectl patch cronjob todo-generator -n project --type=merge -p '{"spec":{"suspend":true}}'
+kubectl scale deployment/todo-app deployment/todo-backend -n project --replicas=0
+kubectl scale statefulset/todo-postgres -n project --replicas=0
+kubectl delete httproute todo-route -n project --ignore-not-found
+kubectl apply -f exercises/4.4/namespace.yaml
+kubectl apply -k exercises/4.4/database
+kubectl apply -k exercises/4.4
+kubectl scale statefulset/postgres deployment/log-output rollout/ping-pong -n exercises --replicas=1
+```
+
+The explicit scale command restores replicas even when a previous scale operation has changed live state. When returning to 4.5, likewise scale its workloads to one if necessary. Reapplying 4.5 restores the Gateway's permission for the `project` namespace.
+
+PostgreSQL PVC retention is `Retain` on scale-down. Keep both database PVCs and the Todo image-cache PVC. The 4.4 Log Output shared directory is an `emptyDir`, so its generated log file is recreated when its Pod returns; it is not persistent database storage.
+
+### Database backup
+
+For an existing database, take a backup before deploying a schema change:
 
 ```bash
 kubectl exec -n project todo-postgres-0 -- sh -c \
   'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB"' > /tmp/todo-before-4.5.sql
 ```
 
-For direct access through the frontend Service:
-
-```bash
-kubectl port-forward -n project service/todo-app-svc 18081:80
-```
-
-Open <http://localhost:18081>. The Todo Gateway listens on port **8085**, allowing the exercise 4.4 Gateway to retain port 80. To test through Envoy:
-
-```bash
-kubectl get svc -n envoy-gateway-system -l gateway.envoyproxy.io/owning-gateway-namespace=project
-kubectl port-forward -n envoy-gateway-system service/envoy-project-todo-gateway-73c0b17b 18085:8085
-```
-
-Open <http://localhost:18085>. Use the Service name returned by the first command if it differs.
-
-For local testing before publishing, import the built images with `k3d image import fjpiedade/todo-app:4.5 fjpiedade/todo-backend:4.5 -c k3s-default`. Deployments use `IfNotPresent` so imported images can be used.
-
 ## Verification
 
 ```bash
 (cd exercises/4.5/todo-backend && go test ./...)
 (cd exercises/4.5/todo-app && go test ./...)
-python3 exercises/4.5/tests/api_test.py http://localhost:18081
+python3 exercises/4.5/tests/api_test.py http://localhost:8081
 ```
 
 The API test creates one task and verifies completion, repeated PUT, reopening, request validation, and preservation of all existing tasks. It leaves the test task completed for the persistence check.
@@ -93,7 +120,7 @@ kubectl rollout restart deployment/todo-backend -n project
 kubectl rollout status deployment/todo-backend -n project
 kubectl rollout restart statefulset/todo-postgres -n project
 kubectl rollout status statefulset/todo-postgres -n project
-curl -fsS http://localhost:18081/todos
+curl -fsS http://localhost:8081/todos
 ```
 
 ## Validation results
@@ -109,6 +136,8 @@ Verified on 2026-12-01 in `k3d-k3s-default`:
 - Browser buttons successfully reopened and completed the test task.
 - PUT passed through Envoy Gateway, frontend proxy, backend and PostgreSQL.
 - Application and database Pods were ready; both PVCs remained Bound.
-- Gateway reported `Programmed=True`; HTTPRoute reported `Accepted=True` and `ResolvedRefs=True`.
+- The shared `exercises/my-gateway` reported `Programmed=True`; the Todo HTTPRoute reported `Accepted=True` and `ResolvedRefs=True`.
+- Exercise 4.4 workloads were scaled to zero; its PostgreSQL PVC and volume were retained.
+- The Todo App was verified through the shared Gateway at `http://localhost:8081`.
 
 Docker Hub publication is pending explicit approval. The existing todo-generator CronJob remains suspended, as it was before this exercise.

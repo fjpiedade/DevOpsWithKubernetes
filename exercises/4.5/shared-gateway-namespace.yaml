@@ -1,0 +1,7 @@
+# Shared Gateway lives here even when exercise 4.4 is not deployed.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: exercises
+  labels:
+    name: exercises
