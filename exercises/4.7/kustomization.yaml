@@ -14,7 +14,7 @@ resources:
 images:
 - name: fjpiedade/log-reader
   newName: fjpiedade/log-reader
-  newTag: 0e28cdd83a8af91effa001b23bba3fb9a41f4f9a
+  newTag: e46740df843ea1f462d2841434b09d377c43500e
 - name: fjpiedade/log-writer
   newName: fjpiedade/log-writer
-  newTag: 0e28cdd83a8af91effa001b23bba3fb9a41f4f9a
+  newTag: e46740df843ea1f462d2841434b09d377c43500e
