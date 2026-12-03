@@ -2,24 +2,28 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - persistent-volume/persistentvolumeclaim.yaml
-  - database
-  - manifests/configmap.yaml
-  - manifests/postgres-service.yaml
-  - manifests/todo-app-deployment.yaml
-  - manifests/todo-app-service.yaml
-  - manifests/todo-backend-deployment.yaml
-  - manifests/todo-backend-service.yaml
-  - manifests/todo-generator-cronjob.yaml
-  - manifests/httproute.yaml
-  - manifests/broadcaster-deployment.yaml
+- persistent-volume/persistentvolumeclaim.yaml
+- database
+- manifests/configmap.yaml
+- manifests/postgres-service.yaml
+- manifests/todo-app-deployment.yaml
+- manifests/todo-app-service.yaml
+- manifests/todo-backend-deployment.yaml
+- manifests/todo-backend-service.yaml
+- manifests/todo-generator-cronjob.yaml
+- manifests/httproute.yaml
+- manifests/broadcaster-deployment.yaml
 
 images:
-  - name: fjpiedade/broadcaster
-    newTag: "4.6"
-  - name: fjpiedade/todo-app
-    newTag: "4.6"
-  - name: fjpiedade/todo-backend
-    newTag: "4.6"
-  - name: fjpiedade/todo-generator
-    newTag: "2.9"
+- name: fjpiedade/broadcaster
+  newName: fjpiedade/broadcaster
+  newTag: 02ddddf8c9b176f850c0b54ebbfc1df3ae6ddd73
+- name: fjpiedade/todo-app
+  newName: fjpiedade/todo-app
+  newTag: 02ddddf8c9b176f850c0b54ebbfc1df3ae6ddd73
+- name: fjpiedade/todo-backend
+  newName: fjpiedade/todo-backend
+  newTag: 02ddddf8c9b176f850c0b54ebbfc1df3ae6ddd73
+- name: fjpiedade/todo-generator
+  newName: fjpiedade/todo-generator
+  newTag: 02ddddf8c9b176f850c0b54ebbfc1df3ae6ddd73
