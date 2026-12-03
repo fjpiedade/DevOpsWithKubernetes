@@ -7,6 +7,8 @@ on:
     paths-ignore:
       - exercises/4.7/**
       - .github/workflows/log-output-4.7.yaml
+      - exercises/4.8/**
+      - .github/workflows/todo-project-4.8.yaml
 
 permissions:
   contents: read

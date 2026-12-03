@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: todo-project-4-8
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/fjpiedade/DevOpsWithKubernetes.git
+    targetRevision: main
+    path: exercises/4.8
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: project
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
