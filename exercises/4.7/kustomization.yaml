@@ -2,17 +2,19 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - manifests/configmap.yaml
-  - manifests/route.yaml
-  - manifests/services.yaml
-  - manifests/ping-pong-rollout.yaml
-  - manifests/log-output-deployment.yaml
-  - manifests/postgres-service.yaml
-  - manifests/analysistemplate.yaml
-  - database
+- manifests/configmap.yaml
+- manifests/route.yaml
+- manifests/services.yaml
+- manifests/ping-pong-rollout.yaml
+- manifests/log-output-deployment.yaml
+- manifests/postgres-service.yaml
+- manifests/analysistemplate.yaml
+- database
 
 images:
-  - name: fjpiedade/log-reader
-    newTag: "4.1"
-  - name: fjpiedade/log-writer
-    newTag: "3.2"
+- name: fjpiedade/log-reader
+  newName: fjpiedade/log-reader
+  newTag: 0e28cdd83a8af91effa001b23bba3fb9a41f4f9a
+- name: fjpiedade/log-writer
+  newName: fjpiedade/log-writer
+  newTag: 0e28cdd83a8af91effa001b23bba3fb9a41f4f9a
