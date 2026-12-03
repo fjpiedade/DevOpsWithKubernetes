@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - "**"
+    paths-ignore:
+      - exercises/4.7/**
+      - .github/workflows/log-output-4.7.yaml
 
 permissions:
   contents: read
