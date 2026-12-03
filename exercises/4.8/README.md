@@ -33,3 +33,9 @@ kubectl --context k3d-k3s-default -n project get deployment,sts,pvc,httproute
 The local baseline was validated with the 4.6 images. The frontend and `/todos` responded through the Todo hostname, while Log Output remained accessible on the original hostname.
 
 The 4.8 frontend displays **Todo Application — Exercise 4.8**. After publishing the exercise to `main`, check the GitHub Actions run, its Kustomize commit and the automatically synchronized Argo CD revision. Confirm the new heading at `http://todo.localhost:8081/` to distinguish the GitOps deployment from the local baseline.
+
+## Deployment evidence
+
+- The [workflow history](evidence/github-actions-workflow.png) and [successful run](evidence/github-actions-run.png) show the push of `02ddddf`, the four image builds and the Kustomize update.
+- [Argo CD](evidence/argocd-auto-sync.png) synchronized the Kustomize commit `3c4c889` automatically. The [Applications list](evidence/argocd-applications.png) shows both 4.7 and 4.8 as **Synced** and **Healthy**.
+- The [deployed frontend](evidence/todo-app-deployed.png) displays **Todo Application — Exercise 4.8**. The [original heading](evidence/todo-app-original-heading.png) provides a visual reference, and the [existing tasks](evidence/todo-app-existing-tasks.png) show data carried over from prior exercises. The post-deployment check returned HTTP 200 on `/todos` with 56 tasks.

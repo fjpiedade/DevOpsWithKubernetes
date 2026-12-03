@@ -50,3 +50,4 @@ kubectl -n exercises get deployment log-output -o jsonpath='{.spec.template.spec
 - The [first manual sync](evidence/argocd-manual-sync.png) reached **Synced** and **Healthy** at revision `0e28cdd`.
 - The [successful GitHub Actions retry](evidence/github-actions-publish.png) published both Log Output images tagged with source SHA `0e28cdd83a8af91effa001b23bba3fb9a41f4f9a` and pushed the Kustomize update in commit `5537592`.
 - Argo CD recorded an automated sync of `5537592` with operation status **Succeeded**. The replacement Log Output pod was ready with both SHA-tagged images. The Gateway returned HTTP 200 on `/`, `/pingpong` and `/pings` after the rollout.
+- The [workflow retry summary](evidence/github-actions-retry-summary.png) shows both images built successfully. The [Argo CD screenshot](evidence/argocd-auto-sync.png) shows the later source-change deployment synced to `6669d00`.
