@@ -23,19 +23,11 @@ On 2026-12-03, applying the rendered working tree to k3d brought Log Output, Pin
 
 ## First GitOps sync
 
-Once `main` contains the exercise, apply the Application and sync it manually in the Argo CD UI.
+The first sync was performed manually in the Argo CD UI with pruning disabled. The Application manifest now enables automated sync with `prune: false`.
 
 ```sh
 kubectl apply -f exercises/4.7/argocd/application.yaml
 kubectl -n exercises get deployment,rollout,statefulset,pvc,httproute
-```
-
-After the manual sync is healthy, enable automated sync with pruning disabled by adding this under `spec` in the Application and applying it again:
-
-```yaml
-syncPolicy:
-  automated:
-    prune: false
 ```
 
 ## GitHub Actions
@@ -52,3 +44,9 @@ curl -fsS http://localhost:8081/pingpong
 curl -fsS http://localhost:8081/pings
 kubectl -n exercises get deployment log-output -o jsonpath='{.spec.template.spec.containers[*].image}'
 ```
+
+## Deployment evidence
+
+- The [first manual sync](evidence/argocd-manual-sync.png) reached **Synced** and **Healthy** at revision `0e28cdd`.
+- The [successful GitHub Actions retry](evidence/github-actions-publish.png) published both Log Output images tagged with source SHA `0e28cdd83a8af91effa001b23bba3fb9a41f4f9a` and pushed the Kustomize update in commit `5537592`.
+- Argo CD recorded an automated sync of `5537592` with operation status **Succeeded**. The replacement Log Output pod was ready with both SHA-tagged images. The Gateway returned HTTP 200 on `/`, `/pingpong` and `/pings` after the rollout.

@@ -112,7 +112,7 @@ func main() {
 
 		fmt.Fprintf(
 			w,
-			"file content: %s\nenv variable: MESSAGE=%s\n%s.\nPing / Pongs: %s",
+			"Log Output — Exercise 4.7\nfile content: %s\nenv variable: MESSAGE=%s\n%s.\nPing / Pongs: %s",
 			fileContent,
 			message,
 			logLine,
