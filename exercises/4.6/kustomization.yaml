@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - shared-gateway-namespace.yaml
+  - persistent-volume/persistentvolumeclaim.yaml
+  - database
+  - manifests/configmap.yaml
+  - manifests/postgres-secret.yaml
+  - manifests/postgres-service.yaml
+  - manifests/todo-app-deployment.yaml
+  - manifests/todo-app-service.yaml
+  - manifests/todo-backend-deployment.yaml
+  - manifests/todo-backend-service.yaml
+  - manifests/todo-generator-cronjob.yaml
+  - manifests/gatewayclass.yaml
+  - manifests/gateway.yaml
+  - manifests/httproute.yaml
+  - manifests/broadcaster-deployment.yaml

@@ -1,0 +1,34 @@
+# Chart nats/nats 2.15.3. Core NATS: one server, no JetStream or PVC.
+config:
+  cluster:
+    enabled: false
+  jetstream:
+    enabled: false
+promExporter:
+  enabled: true
+  merge:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi
+container:
+  merge:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+podTemplate:
+  merge:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "7777"
+        prometheus.io/path: /metrics
+natsBox:
+  enabled: false
