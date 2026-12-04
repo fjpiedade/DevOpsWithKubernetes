@@ -1,0 +1,40 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: todo-production
+resources:
+- ../../base
+- namespace.yaml
+- backup.yaml
+- httproute.yaml
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: broadcaster
+    spec:
+      template:
+        spec:
+          containers:
+          - name: broadcaster
+            env:
+            - name: BROADCAST_MODE
+              value: discord
+            - name: DISCORD_WEBHOOK_URL
+              valueFrom:
+                secretKeyRef:
+                  name: discord-webhook
+                  key: DISCORD_WEBHOOK_URL
+images:
+- name: fjpiedade/broadcaster
+  newName: fjpiedade/broadcaster
+  newTag: bec2eac800236941cc373c48590edfd6ebf922ba
+- name: fjpiedade/todo-app
+  newName: fjpiedade/todo-app
+  newTag: bec2eac800236941cc373c48590edfd6ebf922ba
+- name: fjpiedade/todo-backend
+  newName: fjpiedade/todo-backend
+  newTag: bec2eac800236941cc373c48590edfd6ebf922ba
+- name: fjpiedade/todo-generator
+  newName: fjpiedade/todo-generator
+  newTag: bec2eac800236941cc373c48590edfd6ebf922ba

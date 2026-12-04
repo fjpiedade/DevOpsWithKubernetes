@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broadcaster
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: broadcaster
+  template:
+    metadata:
+      labels:
+        app: broadcaster
+    spec:
+      terminationGracePeriodSeconds: 45
+      containers:
+        - name: broadcaster
+          image: fjpiedade/broadcaster:4.6
+          imagePullPolicy: Always
+          ports:
+            - name: health
+              containerPort: 8080
+          env:
+            - name: NATS_URL
+              value: nats://todo-nats:4222
+            - name: NATS_QUEUE_GROUP
+              value: todo-broadcasters
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: health
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            periodSeconds: 10
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            periodSeconds: 3
+            failureThreshold: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: [ALL]
