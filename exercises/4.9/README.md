@@ -38,3 +38,12 @@ kubectl --context k3d-k3s-default -n todo-staging port-forward svc/todo-app-svc 
 The [workflow](../../.github/workflows/todo-project-4.9.yaml) builds four images from the triggering SHA. A push to `main` publishes staging manifests to `todo-4-9-staging`. A `todo-v*` tag publishes its exact commit to `todo-4-9-production`. A newer push can supersede an in-flight staging build. Both branches contain the common base and the selected overlay with the four SHA tags.
 
 Apply the declarative Applications after the corresponding branches exist and the Secrets have been provisioned.
+
+## Deployment evidence
+
+- The initial push to `main` triggered the [staging workflow](evidence/actions-initial-staging.png). The [initial frontend](evidence/staging-original-title.png) shows the inherited title and the test Todo. The [Applications list before promotion](evidence/argocd-before-promotion.png) shows staging synchronized before production was created.
+- The title change in `bec2eac` reached staging automatically at revision `271737c`. The [staging sync](evidence/argocd-staging.png) and [updated frontend](evidence/staging-frontend.png) confirm the rollout. The broadcaster logged the test event, and staging had no backup CronJob or Discord Secret.
+- Tag `todo-v0.1.0` triggered the [production workflow](evidence/actions-production-tag.png) for the same source commit. The [production sync](evidence/argocd-production.png) shows revision `e9c9cef` and the successful backup verification Job. The [production frontend](evidence/production-frontend.png) shows the generic title and the separate, initially empty database.
+- The [Applications list after cutover](evidence/argocd-after-cutover.png) shows both 4.9 environments synchronized. The older Applications are intentionally out of sync after their workloads were stopped and their routes removed.
+
+Production's HTTPRoute has no hostname filter. Both `localhost:8081` and `todo.localhost:8081` reach the same `todo-production/todo-app-svc` backend if they resolve to the local Gateway. Staging is accessed separately through the port-forward.
