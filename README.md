@@ -50,5 +50,6 @@ My submissions for the [DevOps with Kubernetes course](https://courses.mooc.fi/o
 | [4.7](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.7/exercises/4.7) | [Log Output / ping-pong / Argo Rollouts / GitOps with Argo CD and GitHub Actions](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.7) | [Release 4.7](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.7) |
 | [4.8](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.8/exercises/4.8) | [todo-app / GitOps with Argo CD and GitHub Actions](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.8) | [Release 4.8](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.8) |
 | [4.9](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.9/exercises/4.9) | [todo-app / GitOps staging and production](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.9) | [Release 4.9](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.9) |
+| [4.10](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.10/exercises/4.10) | [todo-app / GitOps across separate source and configuration repositories](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.10) | [Release 4.10](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.10) |
 
 More exercises will be added as the course progresses.
