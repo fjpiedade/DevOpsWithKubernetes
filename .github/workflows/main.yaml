@@ -4,10 +4,14 @@ on:
   push:
     branches:
       - "**"
+      - "!todo-4-9-staging"
+      - "!todo-4-9-production"
     paths-ignore:
       - exercises/4.7/**
       - .github/workflows/log-output-4.7.yaml
       - exercises/4.8/**
+      - exercises/4.9/**
+      - .github/workflows/todo-project-4.9.yaml
       - .github/workflows/todo-project-4.8.yaml
 
 permissions:

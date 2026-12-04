@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: todo-backups
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: todo-backup
+spec:
+  schedule: "0 0 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          containers:
+          - name: backup
+            image: postgres:16-alpine
+            envFrom:
+            - secretRef:
+                name: todo-postgres-secret
+            command: [sh, -ec]
+            args:
+            - |
+              umask 077
+              export PGPASSWORD="$POSTGRES_PASSWORD"
+              dump="/backups/todos-$(date -u +%Y%m%dT%H%M%SZ).dump"
+              tmp=$(mktemp /backups/.todos-XXXXXX)
+              trap 'rm -f "$tmp"' EXIT
+              pg_dump --host=todo-postgres --username="$POSTGRES_USER" --dbname="$POSTGRES_DB" --format=custom --file="$tmp"
+              pg_restore --list "$tmp" >/dev/null
+              mv "$tmp" "$dump"
+              find /backups -name 'todos-*.dump' -type f -mtime +7 -delete
+            volumeMounts:
+            - name: backups
+              mountPath: /backups
+          volumes:
+          - name: backups
+            persistentVolumeClaim:
+              claimName: todo-backups

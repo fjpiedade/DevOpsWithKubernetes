@@ -1,0 +1,7 @@
+[
+  {"op":"test","path":"/spec/listeners/0/name","value":"http"},
+  {"op":"test","path":"/spec/listeners/0/allowedRoutes/namespaces/selector/matchExpressions/0/key","value":"kubernetes.io/metadata.name"},
+  {"op":"test","path":"/spec/listeners/0/allowedRoutes/namespaces/selector/matchExpressions/0/operator","value":"In"},
+  {"op":"test","path":"/spec/listeners/0/allowedRoutes/namespaces/selector/matchExpressions/0/values","value":["exercises","project"]},
+  {"op":"replace","path":"/spec/listeners/0/allowedRoutes/namespaces/selector/matchExpressions/0/values","value":["todo-production"]}
+]

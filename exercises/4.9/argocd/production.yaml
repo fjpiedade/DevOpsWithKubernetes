@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: todo-4-9-production
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/fjpiedade/DevOpsWithKubernetes.git
+    targetRevision: todo-4-9-production
+    path: exercises/4.9/overlays/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: todo-production
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
