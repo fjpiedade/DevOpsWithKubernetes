@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greeter-v2
+  namespace: exercises
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeter
+      version: v2
+  template:
+    metadata:
+      labels:
+        istio.io/dataplane-mode: ambient
+        app: greeter
+        version: v2
+    spec:
+      containers:
+        - name: greeter
+          image: log-app-5-3/greeter:1
+          imagePullPolicy: Never
+          env:
+            - name: GREETING
+              value: "Olá from greeter v2"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: greeter-svc-v2
+  namespace: exercises
+spec:
+  selector:
+    app: greeter
+    version: v2
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

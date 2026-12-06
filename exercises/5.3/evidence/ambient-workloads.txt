@@ -1,0 +1,7 @@
+NAMESPACE            POD NAME                                                  ADDRESS     NODE                     WAYPOINT PROTOCOL
+exercises            greeter-v1-5bb8b86d46-b74d8                               10.42.0.38  k3d-k3s-default-server-0 None     HBONE
+exercises            greeter-v2-b4b89445-n8klj                                 10.42.2.72  k3d-k3s-default-agent-0  None     HBONE
+exercises            greeter-waypoint-974cd6995-8nksx                          10.42.0.39  k3d-k3s-default-server-0 None     TCP
+exercises            log-output-5-3-5876f88579-9mjkv                           10.42.2.71  k3d-k3s-default-agent-0  None     HBONE
+exercises            log-output-5-3-istio-7459f8556b-47p5v                     10.42.0.40  k3d-k3s-default-server-0 None     TCP
+exercises            ping-pong-5-3-65fcdc45d4-v7tsv                            10.42.2.70  k3d-k3s-default-agent-0  None     HBONE

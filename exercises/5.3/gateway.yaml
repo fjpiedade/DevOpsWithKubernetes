@@ -1,0 +1,26 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: log-output-5-3
+  namespace: exercises
+  annotations:
+    networking.istio.io/service-type: ClusterIP
+spec:
+  gatewayClassName: istio
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: log-output-5-3
+  namespace: exercises
+spec:
+  parentRefs:
+    - name: log-output-5-3
+  rules:
+    - backendRefs:
+        - name: log-output-svc-5-3
+          port: 80

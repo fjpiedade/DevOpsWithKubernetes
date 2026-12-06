@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-pong-5-3
+  namespace: exercises
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-pong-5-3
+  template:
+    metadata:
+      labels:
+        app: ping-pong-5-3
+        istio.io/dataplane-mode: ambient
+    spec:
+      containers:
+        - name: ping-pong
+          image: log-app-5-3/ping-pong:1
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 9901
+          readinessProbe:
+            httpGet:
+              path: /pings
+              port: http
+          volumeMounts:
+            - name: counter
+              mountPath: /usr/src/app/files
+      volumes:
+        - name: counter
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ping-pong-svc-5-3
+  namespace: exercises
+spec:
+  selector:
+    app: ping-pong-5-3
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

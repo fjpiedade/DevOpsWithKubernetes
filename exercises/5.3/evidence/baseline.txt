@@ -1,0 +1,6 @@
+Log Output — Exercise 5.3
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-06T21:51:03.146577793Z: 3b59b74d-e2bd-4880-875b-73e79fd33f32.
+Ping / Pongs: 0
+Greeting: Hello from greeter v1

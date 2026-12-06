@@ -1,0 +1,5 @@
+Kiali Versioned app graph, namespace exercises, waypoint traffic, 5 minutes
+greeter-svc-v2 -> greeter/v2 | 0.02 HTTP requests/s | HTTP statuses: 200 | mTLS: 100%
+log-output-5-3/latest -> greeter-svc-v2 | 0.02 HTTP requests/s | HTTP statuses: 200 | mTLS: 100%
+log-output-5-3/latest -> greeter-svc-v1 | 0.03 HTTP requests/s | HTTP statuses: 200 | mTLS: 100%
+greeter-svc-v1 -> greeter/v1 | 0.03 HTTP requests/s | HTTP statuses: 200 | mTLS: 100%

@@ -1,0 +1,3 @@
+Accepted=True
+ResolvedRefs=True
+ResolvedWaypoints=True
