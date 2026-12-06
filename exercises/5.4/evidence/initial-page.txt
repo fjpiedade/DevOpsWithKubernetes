@@ -1,0 +1,2 @@
+Initial nginx response: <title>Kubernetes - Wikipedia</title>
+2026-12-06T22:20:20Z published https://en.wikipedia.org/wiki/Kubernetes

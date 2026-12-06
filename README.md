@@ -54,5 +54,6 @@ My submissions for the [DevOps with Kubernetes course](https://courses.mooc.fi/o
 | [5.1](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/5.1/exercises/5.1) | [DummySite / Custom Resource Definition and Go Controller](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/5.1) | [Release 5.1](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/5.1) |
 | [5.2](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/5.2/exercises/5.2) | [Istio Ambient / Bookinfo, Prometheus and Kiali](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/5.2) | [Release 5.2](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/5.2) |
 | [5.3](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/5.3/exercises/5.3) | [Log App, the Service Mesh Edition](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/5.3) | [Release 5.3](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/5.3) |
+| [5.4](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/5.4/exercises/5.4) | [Wikipedia with init and sidecar](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/5.4) | [Release 5.4](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/5.4) |
 
 More exercises will be added as the course progresses.
