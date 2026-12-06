@@ -52,5 +52,6 @@ My submissions for the [DevOps with Kubernetes course](https://courses.mooc.fi/o
 | [4.9](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.9/exercises/4.9) | [todo-app / GitOps staging and production](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.9) | [Release 4.9](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.9) |
 | [4.10](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/4.10/exercises/4.10) | [todo-app / GitOps across separate source and configuration repositories](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/4.10) | [Release 4.10](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/4.10) |
 | [5.1](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/5.1/exercises/5.1) | [DummySite / Custom Resource Definition and Go Controller](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/5.1) | [Release 5.1](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/5.1) |
+| [5.2](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/5.2/exercises/5.2) | [Istio Ambient / Bookinfo, Prometheus and Kiali](https://github.com/fjpiedade/DevOpsWithKubernetes/tree/main/exercises/5.2) | [Release 5.2](https://github.com/fjpiedade/DevOpsWithKubernetes/releases/tag/5.2) |
 
 More exercises will be added as the course progresses.
