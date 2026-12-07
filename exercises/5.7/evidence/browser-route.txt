@@ -1,0 +1,18 @@
+NAME         CLASS   ADDRESS         PROGRAMMED   AGE
+log-output   envoy   10.43.120.249   True         23s
+Accepted=True
+ResolvedRefs=True
+Before, GET /:
+Log Output — Exercise 5.7
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-07T21:22:11.648023413Z: bef7901d-3f7f-461a-8cb6-6e79af9a7d65.
+Ping / Pongs: 6
+GET /pingpong:
+pong 7
+After, GET /:
+Log Output — Exercise 5.7
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-07T21:22:16.641751469Z: bef7901d-3f7f-461a-8cb6-6e79af9a7d65.
+Ping / Pongs: 7

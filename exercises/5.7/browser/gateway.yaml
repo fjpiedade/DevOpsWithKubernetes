@@ -1,0 +1,82 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: log-output
+  namespace: exercises
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        type: ClusterIP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: log-output
+  namespace: exercises
+spec:
+  gatewayClassName: envoy
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: log-output
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: log-output
+  namespace: exercises
+spec:
+  parentRefs:
+    - name: log-output
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /pingpong
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            hostname: pingpong.exercises.svc.cluster.local
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+      backendRefs:
+        - name: kourier-internal
+          namespace: kourier-system
+          port: 80
+    - matches:
+        - path:
+            type: Exact
+            value: /
+      backendRefs:
+        - name: log-output-svc
+          port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: log-output-kourier
+  namespace: kourier-system
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: exercises
+  to:
+    - group: ""
+      kind: Service
+      name: kourier-internal

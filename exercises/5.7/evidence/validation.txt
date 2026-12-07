@@ -1,0 +1,23 @@
+NAME                                   URL                                             LATESTCREATED    LATESTREADY      READY   REASON
+service.serving.knative.dev/pingpong   http://pingpong.exercises.172.20.0.3.sslip.io   pingpong-00001   pingpong-00001   True
+
+NAME                                          CONFIG NAME   GENERATION   READY   REASON   ACTUAL REPLICAS   DESIRED REPLICAS
+revision.serving.knative.dev/pingpong-00001   pingpong      1            True             1                 1
+
+NAME                                             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data-postgres-0   Bound    pvc-f5393c8a-63b7-4910-a592-91491cb05af5   1Gi        RWO            local-path     <unset>                 44s
+Before idle: pong 1
+Log Output — Exercise 5.7
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-07T20:56:46.604549533Z: bef7901d-3f7f-461a-8cb6-6e79af9a7d65.
+Ping / Pongs: 1
+Revision pingpong-00001 after idle: 0 pods
+After idle: pong 2
+Log Output — Exercise 5.7
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-07T20:58:21.574085727Z: bef7901d-3f7f-461a-8cb6-6e79af9a7d65.
+Ping / Pongs: 2
+NAME                                         READY   STATUS    RESTARTS   AGE
+pingpong-00001-deployment-5f86675dcc-w297t   2/2     Running   0          2s

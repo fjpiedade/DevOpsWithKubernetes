@@ -1,0 +1,103 @@
+package main
+
+import (
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+	"time"
+)
+
+func env(key, fallback string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return fallback
+}
+
+func readFile(path string) (string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+
+	return strings.TrimSpace(string(data)), nil
+}
+
+func main() {
+	logFile := env("LOG_FILE", "/usr/src/app/files/log.txt")
+	configFile := env("CONFIG_FILE", "/usr/src/app/config/information.txt")
+	message := env("MESSAGE", "")
+
+	pingPongURL := env(
+		"PINGPONG_URL",
+		"http://pingpong.exercises.svc.cluster.local/pings",
+	)
+	port := env("PORT", "9901")
+
+	client := &http.Client{
+		Timeout: 15 * time.Second,
+	}
+
+	http.HandleFunc("/health/ready", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+
+		w.WriteHeader(http.StatusOK)
+		fmt.Fprintln(w, "Ready")
+	})
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+
+		fileContent, err := readFile(configFile)
+		if err != nil {
+			log.Printf("Could not read configuration file: %v", err)
+			http.Error(w, "Configuration file is not available", http.StatusServiceUnavailable)
+			return
+		}
+
+		logLine, err := readFile(logFile)
+		if err != nil {
+			log.Printf("Could not read log file: %v", err)
+			http.Error(w, "Log data is not available yet", http.StatusServiceUnavailable)
+			return
+		}
+
+		resp, err := client.Get(pingPongURL)
+		if err != nil {
+			http.Error(w, "Ping-pong service is unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			http.Error(w, "Ping-pong service is unavailable", http.StatusServiceUnavailable)
+			return
+		}
+
+		counter, err := io.ReadAll(resp.Body)
+		if err != nil {
+			http.Error(w, "Could not read Ping-pong response", http.StatusServiceUnavailable)
+			return
+		}
+
+		fmt.Fprintf(
+			w,
+			"Log Output — Exercise 5.7\nfile content: %s\nenv variable: MESSAGE=%s\n%s.\nPing / Pongs: %s",
+			fileContent,
+			message,
+			logLine,
+			strings.TrimSpace(string(counter)),
+		)
+	})
+
+	log.Printf("Log-reader listening on :%s", port)
+	log.Fatal(http.ListenAndServe(":"+port, nil))
+}
