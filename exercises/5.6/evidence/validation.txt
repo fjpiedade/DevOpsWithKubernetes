@@ -1,0 +1,38 @@
+NAME                                URL                                        LATESTCREATED   LATESTREADY   READY   REASON
+service.serving.knative.dev/hello   http://hello.default.172.20.0.3.sslip.io   hello-v1        hello-v1      True
+
+NAME                                    CONFIG NAME   GENERATION   READY   REASON   ACTUAL REPLICAS   DESIRED REPLICAS
+revision.serving.knative.dev/hello-v1   hello         1            True             1                 1
+First response: Hello World!
+deployment.apps/hello-v1-deployment condition met
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
+hello-v1-deployment   1/0     1            1           80s
+Response after scale-to-zero: Hello World!
+2026-12-07T01:52:13Z ready replicas: 0
+2026-12-07T01:52:15Z ready replicas: 1
+2026-12-07T01:52:17Z ready replicas: 1
+2026-12-07T01:52:20Z ready replicas: 1
+2026-12-07T01:52:22Z ready replicas: 2
+2026-12-07T01:52:25Z ready replicas: 4
+2026-12-07T01:52:28Z ready replicas: 6
+2026-12-07T01:52:30Z ready replicas: 6
+2026-12-07T01:52:32Z ready replicas: 6
+2026-12-07T01:52:34Z ready replicas: 6
+2026-12-07T01:52:36Z ready replicas: 6
+2026-12-07T01:52:38Z ready replicas: 6
+2026-12-07T01:52:41Z ready replicas: 6
+2026-12-07T01:52:44Z ready replicas: 6
+2026-12-07T01:52:46Z ready replicas: 6
+2026-12-07T01:52:49Z ready replicas: 6
+2026-12-07T01:52:52Z ready replicas: 6
+Successful load requests: 14202
+2026-12-07T01:52:54Z ready replicas: 6
+2026-12-07T01:52:56Z ready replicas: 6
+2026-12-07T01:52:59Z ready replicas: 6
+service.serving.knative.dev/hello configured
+revision.serving.knative.dev/hello-v2 condition met
+service.serving.knative.dev/hello condition met
+hello-v1 50%
+hello-v2 50%
+  47 Hello Knative!
+  53 Hello World!

@@ -1,0 +1,5 @@
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
+hello-v1-deployment   0/0     0            0           4m5s
+hello-v2-deployment   0/0     0            0           99s
+Pods before the request: 0
+Response after idle: Hello World!

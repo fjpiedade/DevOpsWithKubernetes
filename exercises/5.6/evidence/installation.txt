@@ -1,0 +1,19 @@
+NAME                       STATUS   ROLES           AGE    VERSION
+k3d-k3s-default-agent-0    Ready    <none>          112s   v1.35.5+k3s1
+k3d-k3s-default-agent-1    Ready    <none>          113s   v1.35.5+k3s1
+k3d-k3s-default-server-0   Ready    control-plane   2m     v1.35.5+k3s1
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/activator                1/1     1            1           95s
+deployment.apps/autoscaler               1/1     1            1           95s
+deployment.apps/controller               1/1     1            1           95s
+deployment.apps/net-kourier-controller   1/1     1            1           93s
+deployment.apps/webhook                  1/1     1            1           94s
+
+NAME                       STATUS     COMPLETIONS   DURATION   AGE
+job.batch/default-domain   Complete   1/1           25s        44s
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/3scale-kourier-gateway   1/1     1            1           94s
+
+NAME                       TYPE           CLUSTER-IP      EXTERNAL-IP                        PORT(S)                      AGE
+service/kourier            LoadBalancer   10.43.110.125   172.20.0.3,172.20.0.4,172.20.0.5   80:31187/TCP,443:31029/TCP   94s
+service/kourier-internal   ClusterIP      10.43.34.182    <none>                             80/TCP,443/TCP               93s
